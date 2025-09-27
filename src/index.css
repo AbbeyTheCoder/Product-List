@@ -1,3 +1,16 @@
+@font-face {
+  font-family: "Bold Text";
+  src: url("./assets/fonts/static/RedHatText-Bold.ttf");
+}
+@font-face {
+  font-family: "SemiBold Text";
+  src: url("./assets/fonts/static/RedHatText-Semi-Bold.ttf");
+}
+@font-face {
+  font-family: "Regular Text";
+  src: url("./assets/fonts/static/RedHatText-Regular.ttf");
+}
+
 :root {
   --Red: hsl(14, 86%, 42%);
   --Green: hsl(159, 69%, 38%);
@@ -12,6 +25,5 @@
 
 * {
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-family: "Regular Text", system-ui, sans-serif;
 }

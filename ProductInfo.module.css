@@ -1,0 +1,13 @@
+.product_category {
+  color: var(--Rose-300);
+}
+
+.product_name {
+  color: var(--Rose-900);
+  font-family: "Bold Text";
+}
+
+.product_price {
+  color: var(--Red);
+  font-family: "Bold Text";
+}/*# sourceMappingURL=ProductInfo.module.css.map */
