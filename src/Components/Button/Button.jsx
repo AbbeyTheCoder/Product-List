@@ -4,7 +4,24 @@ import buttonStyle from "/Button.module.css";
 import cartImg from "/images/icon-add-to-cart.svg";
 
 const Button = ({ id }) => {
-  const order = useContext(OrderContext);
+  const [order, setOrder] = useContext(OrderContext);
+
+  const handleAddToCart = () => {
+    const newOrder = { [id]: { count: (order[id]?.count || 0) + 1 } };
+    setOrder((prevOrder) => ({ ...prevOrder, ...newOrder }));
+  };
+
+  const handleRemoveFromCart = () => {
+    const newOrder = { [id]: { count: (order[id]?.count || 0) - 1 } };
+
+    if (newOrder[id].count <= 0) {
+      const { [id]: _, ...rest } = order;
+      setOrder(rest);
+      return;
+    }
+
+    setOrder((prevOrder) => ({ ...prevOrder, ...newOrder }));
+  };
 
   return (
     <div id={id}>
@@ -14,7 +31,7 @@ const Button = ({ id }) => {
       </button>
       <div className={buttonStyle.counter}>
         {/* Minus Icon */}
-        <button>
+        <button onClick={handleRemoveFromCart}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="10"
@@ -26,9 +43,9 @@ const Button = ({ id }) => {
           </svg>
         </button>
 
-        <span>{order.order ? order.order[id].count : "0"}</span>
+        <span>{order[id]?.count || "0"}</span>
         {/* Plus Icon */}
-        <button>
+        <button onClick={handleAddToCart}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="10"
