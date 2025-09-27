@@ -1,18 +1,33 @@
 import React, { useContext } from "react";
-import { OrderContext } from "../../App";
+import { ProductsContext, OrderContext } from "../../App";
 import buttonStyle from "/Button.module.css";
 import cartImg from "/images/icon-add-to-cart.svg";
 
 const Button = ({ id }) => {
+  const products = useContext(ProductsContext);
   const [order, setOrder] = useContext(OrderContext);
 
   const handleAddToCart = () => {
-    const newOrder = { [id]: { count: (order[id]?.count || 0) + 1 } };
+    const newOrder = {
+      [id]: {
+        count: (order[id]?.count || 0) + 1,
+        productName: products[id].name,
+        productCategory: products[id].category,
+        productPrice: products[id].price,
+      },
+    };
     setOrder((prevOrder) => ({ ...prevOrder, ...newOrder }));
   };
 
   const handleRemoveFromCart = () => {
-    const newOrder = { [id]: { count: (order[id]?.count || 0) - 1 } };
+    const newOrder = {
+      [id]: {
+        count: (order[id]?.count || 0) - 1,
+        productName: products[id].name,
+        productCategory: products[id].category,
+        productPrice: products[id].price,
+      },
+    };
 
     if (newOrder[id].count <= 0) {
       const { [id]: _, ...rest } = order;
