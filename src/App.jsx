@@ -5,10 +5,12 @@ import React, { createContext, useEffect, useState } from "react";
 
 const ProductsContext = createContext();
 const OrderContext = createContext();
+const TotalPriceContext = createContext();
 
 const App = () => {
   const [data, setData] = useState([]);
   const order = useState({});
+  const totalPrice = useState(0);
 
   useEffect(() => {
     fetch("/data.json")
@@ -21,17 +23,19 @@ const App = () => {
   });
 
   return (
-    <ProductsContext value={data}>
-      <OrderContext value={order}>
-        <div>
-          <h1>Desert</h1>
-          <ProductList />
-          <Cart />
-        </div>
-      </OrderContext>
-    </ProductsContext>
+    <ProductsContext.Provider value={data}>
+      <OrderContext.Provider value={order}>
+        <TotalPriceContext.Provider value={totalPrice}>
+          <div>
+            <h1>Desert</h1>
+            <ProductList />
+            <Cart />
+          </div>
+        </TotalPriceContext.Provider>
+      </OrderContext.Provider>
+    </ProductsContext.Provider>
   );
 };
 
-export { ProductsContext, OrderContext };
+export { ProductsContext, OrderContext, TotalPriceContext };
 export default App;

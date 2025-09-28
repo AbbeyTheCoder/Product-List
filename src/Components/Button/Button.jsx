@@ -1,13 +1,22 @@
 import React, { useContext } from "react";
-import { ProductsContext, OrderContext } from "../../App";
+import { ProductsContext, OrderContext, TotalPriceContext } from "../../App";
 import buttonStyle from "/Button.module.css";
 import cartImg from "/images/icon-add-to-cart.svg";
 
 const Button = ({ id }) => {
   const products = useContext(ProductsContext);
   const [order, setOrder] = useContext(OrderContext);
+  const [_, setTotalPrice] = useContext(TotalPriceContext);
 
-  const handleAddToCart = () => {
+  const increaseTotalPrice = (id) => {
+    setTotalPrice((prevTotal) => prevTotal + products[id].price);
+  };
+
+  const decreaseTotalPrice = (id) => {
+    setTotalPrice((prevTotal) => prevTotal - products[id].price);
+  };
+
+  const handleAddToCart = (id) => {
     const newOrder = {
       [id]: {
         count: (order[id]?.count || 0) + 1,
@@ -17,9 +26,10 @@ const Button = ({ id }) => {
       },
     };
     setOrder((prevOrder) => ({ ...prevOrder, ...newOrder }));
+    increaseTotalPrice(id);
   };
 
-  const handleRemoveFromCart = () => {
+  const handleRemoveFromCart = (id) => {
     const newOrder = {
       [id]: {
         count: (order[id]?.count || 0) - 1,
@@ -31,11 +41,13 @@ const Button = ({ id }) => {
 
     if (newOrder[id].count <= 0) {
       const { [id]: _, ...rest } = order;
-      setOrder(rest);
+      setOrder(() => rest);
+      decreaseTotalPrice(id);
       return;
     }
 
     setOrder((prevOrder) => ({ ...prevOrder, ...newOrder }));
+    decreaseTotalPrice(id);
   };
 
   return (
@@ -43,7 +55,11 @@ const Button = ({ id }) => {
       {order[id] ? (
         <div className={buttonStyle.counter}>
           {/* Minus Icon */}
-          <button onClick={handleRemoveFromCart}>
+          <button
+            onClick={() => {
+              handleRemoveFromCart(id);
+            }}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="10"
@@ -57,7 +73,11 @@ const Button = ({ id }) => {
 
           <span>{order[id]?.count || "0"}</span>
           {/* Plus Icon */}
-          <button onClick={handleAddToCart}>
+          <button
+            onClick={() => {
+              handleAddToCart(id);
+            }}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="10"
@@ -73,7 +93,12 @@ const Button = ({ id }) => {
           </button>
         </div>
       ) : (
-        <button className={buttonStyle.button} onClick={handleAddToCart}>
+        <button
+          className={buttonStyle.button}
+          onClick={() => {
+            handleAddToCart(id);
+          }}
+        >
           <img src={cartImg} alt="Add Product to Cart" />
           <span>Add to Cart</span>
         </button>
