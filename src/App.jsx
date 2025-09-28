@@ -1,6 +1,7 @@
 import "./App.css";
 import ProductList from "./Components/ProductList/ProductList";
 import Cart from "./Components/Cart/Cart";
+import Receipt from "./Components/Receipt/Receipt";
 import React, { createContext, useEffect, useState } from "react";
 
 const ProductsContext = createContext();
@@ -30,6 +31,7 @@ const App = () => {
             <h1>Desert</h1>
             <ProductList />
             <Cart />
+            <Receipt />
           </div>
         </TotalPriceContext.Provider>
       </OrderContext.Provider>
