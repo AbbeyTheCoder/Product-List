@@ -1,0 +1,15 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+.container p {
+  margin: 0;
+  font-size: small;
+}
+.container pstrong:last-child {
+  font-size: larger;
+  color: var(--Rose-900);
+  font-weight: bolder;
+}/*# sourceMappingURL=TotalPrice.module.css.map */

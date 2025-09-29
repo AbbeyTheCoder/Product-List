@@ -1,0 +1,78 @@
+.dialog {
+  min-width: 320px;
+  border: none;
+  border-radius: 20px 20px 0px 0px;
+  padding: 30px;
+  margin-bottom: 0;
+  font-weight: bold;
+}
+.dialog > div {
+  display: grid;
+  gap: 20px;
+}
+
+.dialog:modal[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header p {
+  margin: 0;
+  color: var(--Rose-500);
+  font-size: small;
+}
+.header h1 {
+  margin: 0;
+  color: var(--Rose-900);
+}
+
+.products_container {
+  background-color: var(--Rose-50);
+  padding: 20px;
+  border-radius: 10px;
+}
+.products_container div.product_container:first-child {
+  padding-top: 0;
+}
+
+.product_container {
+  display: grid;
+  grid-template-columns: 20% 50% 1fr;
+  gap: 10px;
+  border-bottom: solid thin var(--Rose-100);
+  padding-block: 20px;
+}
+.product_container h5,
+.product_container p {
+  margin: 0;
+  font-size: small;
+}
+.product_container h5 span,
+.product_container p span {
+  color: var(--Rose-300);
+}
+.product_container h5 span:first-child,
+.product_container p span:first-child {
+  color: var(--Red);
+  margin-right: 10px;
+}
+.product_container img {
+  width: 100%;
+  border-radius: 5px;
+}
+.product_container > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.product_container > p:last-child {
+  color: var(--Rose-900);
+  margin-block: auto;
+  margin-left: auto;
+}
+.product_container h5 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}/*# sourceMappingURL=Receipt.module.css.map */

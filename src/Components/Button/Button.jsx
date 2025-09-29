@@ -56,9 +56,11 @@ const Button = ({ id }) => {
         <div className={buttonStyle.counter}>
           {/* Minus Icon */}
           <button
+            id={"minus" + id}
             onClick={() => {
               handleRemoveFromCart(id);
             }}
+            aria-label="Remove one of this product to your cart"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -66,6 +68,7 @@ const Button = ({ id }) => {
               height="10"
               fill="none"
               viewBox="0 0 10 2"
+              aria-labelledby={"minus" + id}
             >
               <path fill="#fff" d="M0 .375h10v1.25H0V.375Z" />
             </svg>
@@ -74,9 +77,11 @@ const Button = ({ id }) => {
           <span>{order[id]?.count || "0"}</span>
           {/* Plus Icon */}
           <button
+            id={"add" + id}
             onClick={() => {
               handleAddToCart(id);
             }}
+            aria-label="Add this product to your cart"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -84,6 +89,7 @@ const Button = ({ id }) => {
               height="10"
               fill="none"
               viewBox="0 0 10 10"
+              aria-labelledby={"add" + id}
             >
               <path
                 fill="#fff"
@@ -98,8 +104,9 @@ const Button = ({ id }) => {
           onClick={() => {
             handleAddToCart(id);
           }}
+          aria-label="Add this product to your cart"
         >
-          <img src={cartImg} alt="Add Product to Cart" />
+          <img src={cartImg} alt="Add Product to Your Cart" />
           <span>Add to Cart</span>
         </button>
       )}

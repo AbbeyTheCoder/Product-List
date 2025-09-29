@@ -1,0 +1,17 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+
+  & p {
+    margin: 0;
+    font-size: small;
+
+    &strong:last-child {
+      font-size: larger;
+      color: var(--Rose-900);
+      font-weight: bolder;
+    }
+  }
+}
