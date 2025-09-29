@@ -16,8 +16,10 @@ const Cart = () => {
       {Object.values(order).length ? (
         // PRODUCTS FILLED CART
         <div>
-          <FilledCart />
-          <TotalPrice />
+          <div>
+            <FilledCart />
+            <TotalPrice />
+          </div>
           <FilledCartFooter />
         </div>
       ) : (

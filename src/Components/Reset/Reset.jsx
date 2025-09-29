@@ -1,25 +1,19 @@
 import React, { useContext } from "react";
-import { OrderContext, ModalContext } from "../../App";
+import { OrderContext, ModalContext, TotalPriceContext } from "../../App";
+import filledCartFooterStyle from "/FilledCartFooter.module.css";
 
 const Reset = () => {
-  const style = {
-    width: "100%",
-    borderRadius: "50px",
-    border: "solid thin var(--Rose-500)",
-    padding: "10px",
-    backgroundColor: "var(--Red)",
-    color: "var(--Rose-50)",
-  };
-
   const [_, setOrder] = useContext(OrderContext);
+  const [__, setTotalPrice] = useContext(TotalPriceContext);
   const dialogRef = useContext(ModalContext);
   const handleReset = () => {
     dialogRef.current.close();
     setOrder({});
+    setTotalPrice(0);
   };
 
   return (
-    <button onClick={handleReset} style={style}>
+    <button onClick={handleReset} className={filledCartFooterStyle.button}>
       Start New Order
     </button>
   );

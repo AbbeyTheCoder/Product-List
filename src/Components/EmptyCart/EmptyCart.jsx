@@ -1,11 +1,14 @@
 import React from "react";
 import emptyCart from "/images/illustration-empty-cart.svg";
+import emptyCartStyle from "/EmptyCart.module.css";
 
 const EmptyCart = () => {
   return (
-    <div>
+    <div className={emptyCartStyle.container} aria-live="polite">
       <img src={emptyCart} alt="No Product in the Cart" />
-      <p>Your added items will appear here</p>
+      <strong className={emptyCartStyle.caption}>
+        Your added items will appear here
+      </strong>
     </div>
   );
 };

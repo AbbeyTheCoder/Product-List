@@ -1,7 +1,7 @@
 import React from "react";
-import cancelProduct from "/images/icon-remove-item.svg";
 import { useContext } from "react";
 import { ProductsContext, OrderContext, TotalPriceContext } from "../../App";
+import filledCardStyle from "/FilledCart.module.css";
 
 const FilledCart = () => {
   const products = useContext(ProductsContext);
@@ -14,16 +14,16 @@ const FilledCart = () => {
   };
 
   return (
-    <div>
+    <div className={filledCardStyle.filled_cart} aria-live="polite">
       {products.map((product, idx) => {
         return (
           product.name == order[idx]?.productName && (
             // Ordered Product Details
-            <div key={idx}>
+            <div key={idx} className={filledCardStyle.product_container}>
               {/* Product Description */}
               <div>
                 <h4>{order[idx].productName}</h4>
-                <div>
+                <div className={filledCardStyle.numbers}>
                   <span>{order[idx].count}x</span>
                   <span>@{order[idx].productPrice.toFixed(2)}</span>
                   <span>
@@ -33,6 +33,7 @@ const FilledCart = () => {
               </div>
               {/* Cancel Button */}
               <button
+                className={filledCardStyle.button}
                 onClick={() => {
                   handleCancelProduct(idx);
                   setTotalPrice(
@@ -40,11 +41,20 @@ const FilledCart = () => {
                       prevTotal - order[idx].productPrice * order[idx].count
                   );
                 }}
+                aria-label="Remove this product from your cart"
               >
-                <img
-                  src={cancelProduct}
-                  alt="Remove All Product of this type From Cart"
-                />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="10"
+                  height="10"
+                  fill="none"
+                  viewBox="0 0 10 10"
+                >
+                  <path
+                    fill="#CAAFA7"
+                    d="M8.375 9.375 5 6 1.625 9.375l-1-1L4 5 .625 1.625l1-1L5 4 8.375.625l1 1L6 5l3.375 3.375-1 1Z"
+                  />
+                </svg>
               </button>
             </div>
           )

@@ -7,11 +7,10 @@
   & p {
     margin: 0;
     font-size: small;
-
-    &strong:last-child {
-      font-size: larger;
-      color: var(--Rose-900);
-      font-weight: bolder;
-    }
+  }
+  strong:last-child {
+    font-size: x-large;
+    color: var(--Rose-900);
+    font-family: "Bold Text";
   }
 }

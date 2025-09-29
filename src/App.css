@@ -1,3 +1,7 @@
 h1 {
   font-family: "Bold Text", sans-serif;
 }
+
+body {
+  background-color: var(--Rose-100);
+}

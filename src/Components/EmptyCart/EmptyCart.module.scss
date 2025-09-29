@@ -1,0 +1,9 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.caption {
+  color: var(--Rose-500);
+  font-size: small;
+}

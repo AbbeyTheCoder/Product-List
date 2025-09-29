@@ -1,1 +1,33 @@
-/*# sourceMappingURL=FilledCartFooter.module.css.map */
+.filled_cart_footer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.carbon_neutral {
+  font-size: small;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  background-color: var(--Rose-100);
+  color: var(--Rose-400);
+  padding: 15px;
+  gap: 5px;
+}
+.carbon_neutral span {
+  color: var(--Rose-900);
+}
+
+.button {
+  width: 100%;
+  border-radius: 50px;
+  border: solid thin var(--Rose-500);
+  padding: 10px;
+  padding-block: 15px;
+  font-family: "SemiBold Text";
+  font-size: medium;
+  cursor: pointer;
+  background-color: var(--Red);
+  color: var(--Rose-50);
+}/*# sourceMappingURL=FilledCartFooter.module.css.map */

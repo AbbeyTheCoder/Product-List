@@ -11,15 +11,25 @@ const FilledCartFooter = () => {
   };
 
   return (
-    <div className={filledCartFooterStyle.filled_cart_footer}>
-      <div>
+    <div
+      className={filledCartFooterStyle.filled_cart_footer}
+      aria-live="polite"
+    >
+      <div className={filledCartFooterStyle.carbon_neutral}>
         <img
           src={carbonNeutralImg}
           alt="All of these products are carbon neutral"
         />
-        <p>Carbon Neutral Delivery</p>
+        <strong>
+          This is a <span>carbon-neutral</span> delivery
+        </strong>
       </div>
-      <button onClick={handleshowModal}>Confirm Order</button>
+      <button
+        className={filledCartFooterStyle.button}
+        onClick={handleshowModal}
+      >
+        Confirm Order
+      </button>
     </div>
   );
 };
