@@ -75,4 +75,11 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (min-width: 48rem) {
+  .dialog {
+    margin-bottom: auto;
+    border-radius: 20px;
+  }
 }/*# sourceMappingURL=Receipt.module.css.map */

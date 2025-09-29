@@ -1,4 +1,15 @@
 .main {
   display: grid;
   gap: 30px;
+}
+
+div.top:has(button[id^=minus]) > div:first-child {
+  border: solid 2px var(--Red);
+  border-radius: 20px;
+}
+
+@media (min-width: 48rem) {
+  .main {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }/*# sourceMappingURL=ProductList.module.css.map */

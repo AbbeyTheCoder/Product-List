@@ -4,4 +4,28 @@ h1 {
 
 body {
   background-color: var(--Rose-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* margin: 30px; */
+}
+
+@media (min-width: 48rem) {
+  div#main-page {
+    display: grid;
+    gap: 30px;
+    align-items: self-start;
+    padding: 10px;
+  }
+  h1 {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 50rem) {
+  div#main-page {
+    grid-template-columns: 3fr 1fr;
+    padding: 20px;
+  }
 }

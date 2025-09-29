@@ -11,8 +11,8 @@ const ProductList = () => {
     <main className={productListStyle.main}>
       {products.map((product, idx) => {
         return (
-          <div key={idx}>
-            <div style={{ position: "relative" }}>
+          <div key={idx} className={productListStyle.product}>
+            <div className={productListStyle.top}>
               <ProductCard product={product} />
               <Button id={idx} />
             </div>

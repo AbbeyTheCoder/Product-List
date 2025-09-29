@@ -1,1 +1,1 @@
-{"version":3,"sources":["src/Components/ProductInfo/ProductInfo.module.scss","ProductInfo.module.css"],"names":[],"mappings":"AAAA;EACE,sBAAA;ACCF;;ADCA;EACE,sBAAA;EACA,wBAAA;ACEF;;ADAA;EACE,iBAAA;EACA,wBAAA;ACGF","file":"ProductInfo.module.css"}
+{"version":3,"sources":["src/Components/ProductInfo/ProductInfo.module.scss","ProductInfo.module.css"],"names":[],"mappings":"AACE;EACE,SAAA;ACAJ;;ADGA;EACE,sBAAA;ACAF;;ADEA;EACE,sBAAA;EACA,wBAAA;ACCF;;ADCA;EACE,iBAAA;EACA,wBAAA;ACEF","file":"ProductInfo.module.css"}

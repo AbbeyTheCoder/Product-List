@@ -1,5 +1,10 @@
 import React, { useContext } from "react";
-import { ProductsContext, OrderContext, TotalPriceContext } from "../../App";
+import {
+  ProductsContext,
+  OrderContext,
+  TotalProductsContext,
+  TotalPriceContext,
+} from "../../App";
 import buttonStyle from "/Button.module.css";
 import cartImg from "/images/icon-add-to-cart.svg";
 
@@ -7,6 +12,7 @@ const Button = ({ id }) => {
   const products = useContext(ProductsContext);
   const [order, setOrder] = useContext(OrderContext);
   const [_, setTotalPrice] = useContext(TotalPriceContext);
+  const totalProducts = useContext(TotalProductsContext);
 
   const increaseTotalPrice = (id) => {
     setTotalPrice((prevTotal) => prevTotal + products[id].price);
@@ -27,9 +33,12 @@ const Button = ({ id }) => {
     };
     setOrder((prevOrder) => ({ ...prevOrder, ...newOrder }));
     increaseTotalPrice(id);
+    totalProducts.current += 1;
   };
 
   const handleRemoveFromCart = (id) => {
+    totalProducts.current -= 1;
+
     const newOrder = {
       [id]: {
         count: (order[id]?.count || 0) - 1,

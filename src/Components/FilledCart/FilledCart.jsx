@@ -1,14 +1,21 @@
 import React from "react";
 import { useContext } from "react";
-import { ProductsContext, OrderContext, TotalPriceContext } from "../../App";
+import {
+  ProductsContext,
+  OrderContext,
+  TotalProductsContext,
+  TotalPriceContext,
+} from "../../App";
 import filledCardStyle from "/FilledCart.module.css";
 
 const FilledCart = () => {
   const products = useContext(ProductsContext);
   const [order, setOrder] = useContext(OrderContext);
   const [_, setTotalPrice] = useContext(TotalPriceContext);
+  const totalProducts = useContext(TotalProductsContext);
 
   const handleCancelProduct = (id) => {
+    totalProducts.current -= order[id].count;
     const { [id]: _, ...rest } = order;
     setOrder(rest);
   };
