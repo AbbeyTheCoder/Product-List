@@ -8,13 +8,15 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  /* margin: 30px; */
+}
+
+div#main-page {
+  display: grid;
+  gap: 30px;
 }
 
 @media (min-width: 48rem) {
   div#main-page {
-    display: grid;
-    gap: 30px;
     align-items: self-start;
     padding: 10px;
   }
